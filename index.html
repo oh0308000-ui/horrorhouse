@@ -10,7 +10,9 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap');
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -97,18 +99,25 @@ body {
   cursor: pointer;
 }
 
-.employee:hover { background: #f8f5ef; }
+.employee:hover {
+  background: #f8f5ef;
+}
 
 .employee-name {
   font-size: 14px;
   font-weight: 500;
 }
 
-.arrow { color: #a9957d; }
+.arrow {
+  color: #a9957d;
+}
 
-.screen { display: none; }
+.screen {
+  display: none;
+}
 
-.qr-screen, .form-screen {
+.qr-screen,
+.form-screen {
   text-align: center;
   padding-top: 35px;
 }
@@ -146,7 +155,9 @@ h2 {
   font-size: 13px;
 }
 
-form { text-align: left; }
+form {
+  text-align: left;
+}
 
 label {
   display: block;
@@ -154,7 +165,8 @@ label {
   font-size: 13px;
 }
 
-input, select {
+input,
+select {
   width: 100%;
   height: 49px;
   border: 1px solid #e4ddd3;
@@ -166,7 +178,8 @@ input, select {
   font-size: 14px;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   outline: none;
   border-color: #a9957d;
 }
@@ -184,7 +197,9 @@ input:focus, select:focus {
   cursor: pointer;
 }
 
-.main-button:hover { background: #514333; }
+.main-button:hover {
+  background: #514333;
+}
 
 .back-button {
   width: 100%;
@@ -238,18 +253,23 @@ input:focus, select:focus {
   <div class="line"></div>
 
   <div class="section-title">Perfume One Day Class</div>
+
   <div class="section-desc">
     원데이클래스 담당자를 선택해 주세요.
   </div>
 
   <div id="employeeList"></div>
+
 </section>
 
 <!-- QR 화면 -->
 <section id="qrScreen" class="screen qr-screen">
 
   <h2 id="qrName"></h2>
-  <p class="description">YEO:UN PERFUME CLASS</p>
+
+  <p class="description">
+    YEO:UN PERFUME CLASS
+  </p>
 
   <div class="qr-frame">
     <img id="qrImage" alt="신청 QR코드">
@@ -263,6 +283,7 @@ input:focus, select:focus {
   <button class="back-button" onclick="goHome()">
     돌아가기
   </button>
+
 </section>
 
 <!-- 신청서 -->
@@ -340,6 +361,28 @@ input:focus, select:focus {
       <option value="20:00">오후 8:00</option>
     </select>
 
+    <label for="mbti">MBTI</label>
+    <select id="mbti" required>
+      <option value="">MBTI를 선택해 주세요</option>
+      <option value="ISTJ">ISTJ</option>
+      <option value="ISFJ">ISFJ</option>
+      <option value="INFJ">INFJ</option>
+      <option value="INTJ">INTJ</option>
+      <option value="ISTP">ISTP</option>
+      <option value="ISFP">ISFP</option>
+      <option value="INFP">INFP</option>
+      <option value="INTP">INTP</option>
+      <option value="ESTP">ESTP</option>
+      <option value="ESFP">ESFP</option>
+      <option value="ENFP">ENFP</option>
+      <option value="ENTP">ENTP</option>
+      <option value="ESTJ">ESTJ</option>
+      <option value="ESFJ">ESFJ</option>
+      <option value="ENFJ">ENFJ</option>
+      <option value="ENTJ">ENTJ</option>
+      <option value="잘 모르겠어요">잘 모르겠어요</option>
+    </select>
+
     <button type="submit" class="main-button">
       문자로 신청하기
     </button>
@@ -349,6 +392,7 @@ input:focus, select:focus {
   <button class="back-button" onclick="goHome()">
     처음으로 돌아가기
   </button>
+
 </section>
 
 <footer class="footer">
@@ -389,11 +433,15 @@ function hideScreens() {
   formScreen.style.display = "none";
 }
 
+/* 처음 화면으로 */
 function goHome() {
   hideScreens();
+
   homeScreen.style.display = "block";
   selectedPerson = null;
+
   history.replaceState(null, "", SITE_URL);
+
   window.scrollTo(0, 0);
 }
 
@@ -401,6 +449,7 @@ function goHome() {
 const employeeList = document.getElementById("employeeList");
 
 employees.forEach(person => {
+
   const item = document.createElement("div");
   item.className = "employee";
 
@@ -414,13 +463,16 @@ employees.forEach(person => {
 
   item.append(name, arrow);
 
-  item.addEventListener("click", () => showQR(person));
+  item.addEventListener("click", () => {
+    showQR(person);
+  });
 
   employeeList.appendChild(item);
 });
 
 /* 담당자별 QR코드 */
 function showQR(person) {
+
   selectedPerson = person;
 
   hideScreens();
@@ -442,6 +494,7 @@ function showQR(person) {
 
 /* 담당자별 신청서 */
 function showForm(person) {
+
   selectedPerson = person;
 
   hideScreens();
@@ -452,8 +505,9 @@ function showForm(person) {
   window.scrollTo(0, 0);
 }
 
-/* QR 주소로 접속했는지 확인 */
+/* QR 주소 확인 */
 function checkStaffLink() {
+
   const params = new URLSearchParams(window.location.search);
   const staffCode = params.get("staff");
 
@@ -485,8 +539,9 @@ document.getElementById("applicationForm")
   const age = document.getElementById("age").value;
   const day = document.getElementById("day").value;
   const time = document.getElementById("time").value;
+  const mbti = document.getElementById("mbti").value;
 
-  if (!name || !age || !day || !time) {
+  if (!name || !age || !day || !time || !mbti) {
     alert("모든 항목을 입력해 주세요.");
     return;
   }
@@ -498,15 +553,18 @@ document.getElementById("applicationForm")
 
   const message =
     `안녕하세요. ${name}입니다. ${age}살이며, ` +
+    `MBTI는 ${mbti}입니다. ` +
     `${day} ${time}에 향수 원데이클래스를 희망합니다.`;
 
   const phone = selectedPerson.phone.replace(/-/g, "");
+
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const separator = isIOS ? "&" : "?";
 
   window.location.href =
     "sms:" + phone + separator + "body=" +
     encodeURIComponent(message);
+
 });
 
 /* 페이지 접속 시 담당자 확인 */
